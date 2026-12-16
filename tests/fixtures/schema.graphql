@@ -1,0 +1,81 @@
+"""Exercises naming edge cases, cycles, abstract types and deprecations."""
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+scalar Long
+scalar JSON
+
+"Quote ' dollar $ backslash \\ in a description"
+enum Keyword {
+  IN
+  NAME
+  VALUES
+  INDEX
+  TAP_OPTIMIZATION
+  OLD @deprecated(reason: "Use 'NEW' instead, costs $0")
+  NEW
+}
+
+input Filter {
+  in: [String!]
+  toJson: Boolean
+  keyword: Keyword
+  nested: Filter
+  size: Long!
+  extra: JSON
+  old: Int @deprecated(reason: "gone")
+}
+
+input Empty
+
+interface Node {
+  id: ID!
+}
+
+type Parent implements Node {
+  id: ID!
+  "Field named like a base member"
+  alias: String
+  fields: [String!]!
+  hashCode: Int
+  fieldName: String
+  child: Child
+  children(first: Int, keyword: Keyword): [Child!]!
+  self: Parent
+  search(filter: Filter!): [SearchResult!]!
+  node: Node
+  "Only leads back to Parent, so allFields from Parent has nothing to select on it."
+  loop: Loop
+}
+
+type Loop {
+  parent: Parent!
+}
+
+type Child implements Node {
+  id: ID!
+  parent: Parent
+  data(serialization: Keyword): JSON!
+  required(size: Long!): Int
+  old: String @deprecated
+  selectAll: String
+}
+
+union SearchResult = Parent | Child
+
+type Query {
+  parent(id: ID!): Parent
+  parents(ids: [ID!]!, filter: Filter, limit: Int = 10): [Parent!]!
+  count: Int!
+  toString: String
+  search(filter: Filter!): [SearchResult!]!
+  node(id: ID!): Node
+  legacy: Int @deprecated(reason: "no")
+}
+
+type Mutation {
+  delete(ids: [ID!]!): [ID!]!
+  update(filter: Filter!, in: Keyword): Parent
+}

@@ -1,0 +1,14 @@
+# The committed base library the generator targets, as used by the client packages. Kept in step
+# with lib/src/base in zepben/eas-client-dart and zepben/ewb-graphql-dart.
+name: graphql_runtime
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  gql: ^1.0.1
+  http: ^1.6.0
+
+dev_dependencies:
+  test: ^1.31.0

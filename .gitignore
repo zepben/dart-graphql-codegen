@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Dart (tests/fixtures/runtime)
+.dart_tool/
+pubspec.lock
+tests/fixtures/runtime/lib/src/generated/
+
+# JetBrains IDE
+.idea/*
+!.idea/copyright

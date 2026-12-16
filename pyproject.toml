@@ -1,0 +1,39 @@
+#  Copyright 2026 Zeppelin Bend Pty Ltd
+#
+#  This Source Code Form is subject to the terms of the Mozilla Public
+#  License, v. 2.0. If a copy of the MPL was not distributed with this
+#  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dart-graphql-codegen"
+version = "0.1.0"
+description = "Generates Dart GraphQL query builders from a GraphQL schema"
+license = "MPL-2.0"
+requires-python = ">=3.11"
+authors = [
+    { name = "Max Chesterfield", email = "max.chesterfield@zepben.com" },
+]
+dependencies = [
+    "graphql-core==3.2.8",
+    "httpx==0.28.1",
+]
+
+[project.urls]
+Repository = "https://github.com/zepben/dart-graphql-codegen"
+Homepage = "https://zepben.com"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+dart-graphql-codegen = "dart_graphql_codegen.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
